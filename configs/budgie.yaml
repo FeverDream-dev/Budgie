@@ -1,0 +1,23 @@
+app: hello-budgie
+image: nginx:alpine
+replicas: 1
+ports:
+  - "8080:80"
+restart_policy: always
+failover_priority: normal
+anti_affinity: true
+storage_mode: ephemeral
+healthcheck:
+  type: http
+  path: /
+  port: 80
+  interval: 10s
+  timeout: 3s
+  retries: 3
+resources:
+  limits:
+    cpu: "0.5"
+    memory: 128m
+  requests:
+    cpu: "0.1"
+    memory: 32m
